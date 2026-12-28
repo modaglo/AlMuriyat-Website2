@@ -1,0 +1,22 @@
+# Cloudflare Workers Free — Reference Blueprint (NOT DEPLOYED / ZERO BILLING)
+# Do NOT enable Workers Paid or add any paid bindings/domains.
+name = "al-muriyat-equestrian"
+main = "src/entry.py"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["python_workers"]
+
+[assets]
+directory = "../public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "al-muriyat-d1-free"
+database_id = "REPLACE_WITH_FREE_D1_ID_AFTER_APPROVAL"
+
+[vars]
+TIMEZONE_NAME = "Asia/Muscat"
+WHATSAPP_ENABLED = "false"
+VIDEO_VERSION = "1"
+# Set secrets ONLY via `wrangler secret put` after explicit owner approval:
+# APP_SECRET_KEY, WHATSAPP_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID

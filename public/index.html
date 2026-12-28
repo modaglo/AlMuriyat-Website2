@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إسطبل الموريات للفروسية | Al-Muriyat Equestrian Stable</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=1">
+</head>
+<body class="intro-active">
+  <!-- Cinematic Horse Introduction (Exact supplied 12s idle + 4s gallop videos) -->
+  <div id="intro-overlay" class="intro-overlay" role="region" aria-label="المقدمة السينمائية لإسطبل الموريات للفروسية">
+    <div class="intro-video-stack">
+      <video
+        id="horse-idle-video"
+        class="intro-video intro-video--idle"
+        src="/assets/videos/horse-idle.mp4?v=1"
+        poster="/assets/videos/horse-idle-poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+      <video
+        id="horse-gallop-video"
+        class="intro-video intro-video--gallop"
+        src="/assets/videos/horse-gallop.mp4?v=1"
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+      <div class="intro-vignette" aria-hidden="true"></div>
+      <div id="intro-fade-veil" class="intro-fade-veil" aria-hidden="true"></div>
+    </div>
+
+    <button
+      id="horse-trigger"
+      type="button"
+      class="intro-horse-trigger"
+      aria-label="اضغط على الجواد للانطلاق والدخول إلى موقع إسطبل الموريات للفروسية"
+    >
+      <div class="intro-brand-top">
+        <img src="/assets/brand/al-muriyat-logo-mark.png" alt="شعار إسطبل الموريات للفروسية" class="intro-logo">
+        <span class="intro-brand-title">إسطبل الموريات للفروسية</span>
+      </div>
+      <div class="intro-prompt">
+        <span class="intro-prompt-dot" aria-hidden="true"></span>
+        <span>اضغط على الجواد للدخول</span>
+      </div>
+    </button>
+
+    <button id="intro-audio-btn" type="button" class="intro-audio-btn" aria-pressed="false">
+      تشغيل الصوت
+    </button>
+    <p id="intro-fallback-msg" class="intro-fallback-msg" hidden></p>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-link" aria-label="الصفحة الرئيسية — إسطبل الموريات للفروسية">
+        <img src="/assets/brand/al-muriyat-logo-mark.png" alt="شعار إسطبل الموريات للفروسية" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">إسطبل الموريات للفروسية</span>
+          <span class="brand-sub">Al-Muriyat Equestrian Stable</span>
+        </span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="/" aria-current="page">الرئيسية</a></li>
+          <li><a href="/about">من نحن</a></li>
+          <li><a href="/services">التجربة والخدمات</a></li>
+          <li><a href="#contact">التواصل</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/login" class="btn btn-outline">تسجيل الدخول</a>
+        <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="nav-links">القائمة</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-media">
+        <img src="/assets/horses/white-arabian-golden-hour.jpg" alt="جواد عربي أبيض في ميدان إسطبل الموريات وقت الغروب">
+      </div>
+      <div class="container hero-content">
+        <span class="section-label" data-setting="hero_eyebrow">إسطبل الموريات للفروسية</span>
+        <h1 data-setting="hero_headline">أصالة الخيل العربية، وتجربة فروسية استثنائية</h1>
+        <p class="lead" data-setting="hero_subtitle">بيئة هادئة ومتكاملة لتدريب الفروسية والارتقاء بالمهارات في أجواء أصيلة تليق بعشّاق الخيل.</p>
+        <div class="hero-actions">
+          <a href="/login" class="btn btn-gold">دخول الأعضاء والحجز</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Teaser -->
+    <section class="section">
+      <div class="container split-grid">
+        <div>
+          <span class="section-label">هوية الإسطبل</span>
+          <h2 data-setting="about_title">عن إسطبل الموريات للفروسية</h2>
+          <p class="lead" style="font-size:1.02rem;color:var(--text-secondary);" data-setting="about_body">
+            يقدّم إسطبل الموريات للفروسية تجربة تدريب وحصص ركوب منظمة عبر نظام عضويات واضح وجدولة دقيقة للحصص اليومية. يمكنك تعديل هذا النص من لوحة الإدارة لإضافة نبذة الإسطبل الرسمية وتاريخه وتفاصيل الخيل المعتمدة.
+          </p>
+          <p style="color:var(--text-secondary);margin-bottom:1.75rem;" data-setting="about_approach">
+            تركّز الحصص على أعداد محدودة لضمان الاهتمام الفردي بكل فارس وراحته في الميدان.
+          </p>
+          <a href="/about" class="btn btn-primary">تعرّف أكثر على الإسطبل</a>
+        </div>
+        <div class="editorial-frame editorial-frame--portrait">
+          <img src="/assets/stable/stable-night-lanterns.jpg" alt="مرافق إسطبل الموريات ليلاً مع إضاءة الفوانيس الدافئة" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Services (Warm Cream editorial band) -->
+    <section id="services" class="section section-cream">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-label">التجربة والخدمات</span>
+            <h2>تنظيم واضح لتجربة ركوب مريحة</h2>
+          </div>
+          <p>تُدار الحصص والباقات عبر حسابات الأعضاء المسجّلين لدى الإدارة لضمان الانضباط وتوفّر المقاعد.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-item">
+            <span class="service-index">01</span>
+            <h3 data-setting="service_1_title">حصص ركوب منتظمة</h3>
+            <p data-setting="service_1_desc">ثلاث حصص مسائية يومياً من السبت إلى الخميس، مدة كل حصة 60 دقيقة وبسعة محدودة لثلاثة أعضاء.</p>
+          </article>
+          <article class="service-item">
+            <span class="service-index">02</span>
+            <h3 data-setting="service_2_title">نظام باقات العضوية</h3>
+            <p data-setting="service_2_desc">باقة تضم 8 حصص فروسية غير محدودة الصلاحية تُضاف مباشرة إلى رصيد العضو دون انتهاء تلقائي.</p>
+          </article>
+          <article class="service-item">
+            <span class="service-index">03</span>
+            <h3 data-setting="service_3_title">حجز وإدارة إلكترونية</h3>
+            <p data-setting="service_3_desc">احجز حصتك مسبقاً خلال الأسبوع عبر تقويم أسبوعي واضح (بحد أقصى يومين مختلفين أسبوعياً) وأدر إلغاءاتك بمرونة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Sessions Overview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-label">مواعيد الحصص</span>
+            <h2>جدول الحصص اليومية</h2>
+          </div>
+          <p>من السبت إلى الخميس (الجمعة يوم راحة افتراضياً) — بتوقيت مسقط (<span class="bidi-ltr">Asia/Muscat</span>).</p>
+        </div>
+        <div class="editorial-frame" style="margin-bottom:1.75rem;max-height:360px;">
+          <img src="/assets/horses/show-jumping-arena.jpg" alt="قفز الحواجز في ميدان إسطبل الموريات" loading="lazy" style="aspect-ratio:16/7;object-position:center 35%;">
+        </div>
+        <div class="sessions-strip" id="home-sessions-strip">
+          <div class="session-pill">
+            <span><strong>الحصة الأولى</strong><br><small style="color:var(--text-muted)">سعة قصوى: 3 أعضاء</small></span>
+            <span class="session-pill-time">17:00 – 18:00</span>
+          </div>
+          <div class="session-pill">
+            <span><strong>الحصة الثانية</strong><br><small style="color:var(--text-muted)">سعة قصوى: 3 أعضاء</small></span>
+            <span class="session-pill-time">18:00 – 19:00</span>
+          </div>
+          <div class="session-pill">
+            <span><strong>الحصة الثالثة</strong><br><small style="color:var(--text-muted)">سعة قصوى: 3 أعضاء</small></span>
+            <span class="session-pill-time">19:00 – 20:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-label">التواصل</span>
+            <h2>معلومات التواصل والمواعيد</h2>
+          </div>
+          <p>يمكن لإدارة الإسطبل تحديث بيانات التواصل الرسمية مباشرة من لوحة التحكم.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-block">
+            <h3>أوقات الحصص</h3>
+            <p data-setting="contact_hours">السبت – الخميس: 17:00 – 20:00 (الجمعة راحة)</p>
+          </div>
+          <div class="contact-block">
+            <h3>رقم التواصل العام</h3>
+            <p data-setting="contact_phone">يُحدّث من قِبل الإدارة — قيد التأكيد</p>
+          </div>
+          <div class="contact-block">
+            <h3>الموقع</h3>
+            <p data-setting="contact_location">يُحدّث من قِبل الإدارة — قيد التأكيد</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="/" class="brand-link">
+          <img src="/assets/brand/al-muriyat-logo-mark.png" alt="شعار إسطبل الموريات للفروسية" class="brand-logo" style="width:42px;">
+          <span class="brand-text">
+            <span class="brand-name">إسطبل الموريات للفروسية</span>
+            <span class="brand-sub">Al-Muriyat Equestrian Stable</span>
+          </span>
+        </a>
+        <div class="hero-actions">
+          <button id="replay-intro-btn" type="button" class="btn btn-ghost btn-sm">إعادة عرض المقدمة</button>
+          <a href="/login" class="btn btn-primary btn-sm">بوابة الأعضاء</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>جميع الحقوق محفوظة &copy; 2026 إسطبل الموريات للفروسية</span>
+        <span>نظام حجز العضويات — <span class="bidi-ltr">Asia/Muscat</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js?v=1"></script>
+  <script src="/js/intro.js?v=1"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      await AM.hydratePublicContent();
+    });
+  </script>
+</body>
+</html>

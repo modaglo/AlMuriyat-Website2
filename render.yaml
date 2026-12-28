@@ -1,0 +1,34 @@
+# Al-Muriyat Equestrian Stable — Render Free Blueprint (ZERO BILLING)
+# Uses Render Free Web Service + external Neon Free PostgreSQL (DATABASE_URL).
+# No paid disks, no Render Postgres, no custom domain, no automatic upgrades.
+services:
+  - type: web
+    name: al-muriyat-equestrian
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: "production"
+      - key: DATABASE_URL
+        sync: false  # Set manually to your Neon Free PostgreSQL URL in Render dashboard
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: "lax"  # Set to "none" when frontend is on a separate HTTPS domain
+      - key: CORS_ORIGINS
+        sync: false  # Optional: exact HTTPS frontend origin, e.g. https://your-site.com
+      - key: WHATSAPP_ENABLED
+        value: "false"
+      - key: VIDEO_VERSION
+        value: "1"
+      - key: OWNER_PHONE
+        value: "97822377"
+      - key: OWNER_PIN
+        sync: false  # Set securely in Render dashboard (never commit to GitHub)

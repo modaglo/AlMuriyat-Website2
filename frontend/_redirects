@@ -1,0 +1,5 @@
+/about /about.html 200
+/services /services.html 200
+/login /login.html 200
+/member /member-dashboard.html 200
+/admin /admin-dashboard.html 200

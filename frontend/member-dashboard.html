@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة العضو | إسطبل الموريات للفروسية</title>
+  <link rel="icon" type="image/png" href="/assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/images/brand/al-muriyat-logo-mark.png" alt="شعار إسطبل الموريات للفروسية" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">إسطبل الموريات للفروسية</span>
+          <span class="brand-sub">لوحة العضو</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost btn-sm">الموقع الرئيسي</a>
+        <button id="logout-btn" type="button" class="btn btn-outline btn-sm">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard-main">
+    <div class="dash-header">
+      <div>
+        <h1 style="font-size:1.75rem;margin-bottom:0.25rem;" id="member-greeting">مرحباً بك</h1>
+        <p style="margin:0;color:var(--text-secondary);">إدارة رصيد الحصص وحجز المواعيد اليومية — بتوقيت مسقط (<span class="bidi-ltr">Asia/Muscat</span>).</p>
+      </div>
+      <div id="member-status-badge"></div>
+    </div>
+
+    <div id="member-alert" aria-live="polite"></div>
+
+    <section class="stats-grid" aria-label="ملخص الحساب">
+      <div class="stat-card">
+        <div class="stat-label">رصيد الحصص المتبقي</div>
+        <div class="stat-value" id="stat-credits">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">الحجوزات القادمة النشطة</div>
+        <div class="stat-value" id="stat-upcoming">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">حجوزات هذا الأسبوع</div>
+        <div class="stat-value" id="stat-weekly" style="font-size:1.35rem;">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">نطاق الحجز المتاح</div>
+        <div class="stat-value" id="stat-horizon" style="font-size:1.3rem;">—</div>
+      </div>
+    </section>
+
+    <div class="tabs-bar" role="tablist">
+      <button type="button" class="tab-btn is-active" data-tab="book">حجز حصة جديدة</button>
+      <button type="button" class="tab-btn" data-tab="upcoming">حجوزاتي القادمة</button>
+      <button type="button" class="tab-btn" data-tab="history">السجل والرصيد</button>
+    </div>
+
+    <!-- Tab: Book -->
+    <section id="tab-book" class="panel-card">
+      <div class="toolbar" style="justify-content:space-between;">
+        <div>
+          <h2 style="font-size:1.25rem;margin-bottom:0.2rem;">اختيار اليوم والحصة</h2>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">يمكنك الحجز مسبقاً خلال الأسبوع. الحد الأقصى: حصة واحدة يومياً، وحصتان في يومين مختلفين خلال الأسبوع (السبت – الجمعة).</p>
+        </div>
+        <div class="form-group" style="margin:0;min-width:220px;">
+          <label class="form-label" for="booking-date">انتقال سريع لتاريخ</label>
+          <input id="booking-date" type="date" class="form-control bidi-ltr">
+        </div>
+      </div>
+      <div class="week-bar">
+        <button id="week-prev-btn" type="button" class="btn btn-outline btn-sm">→ الأسبوع السابق</button>
+        <div id="week-range-label" class="week-range-label">—</div>
+        <button id="week-next-btn" type="button" class="btn btn-outline btn-sm">الأسبوع القادم ←</button>
+      </div>
+      <div id="week-grid" class="week-grid" aria-label="التقويم الأسبوعي للحجز المسبق"></div>
+      <div id="weekly-limit-banner" hidden class="alert alert-info" role="status">لقد وصلت إلى الحد الأقصى للحجوزات المسموح بها لهذا الأسبوع. يمكنك حجز حصتين فقط خلال الأسبوع.</div>
+      <div id="availability-meta" style="margin-bottom:0.75rem;"></div>
+      <div id="slots-container" class="slots-grid">
+        <div class="empty-state">جارٍ تحميل الحصص المتاحة...</div>
+      </div>
+    </section>
+
+    <!-- Tab: Upcoming -->
+    <section id="tab-upcoming" class="panel-card" hidden>
+      <h2 style="font-size:1.25rem;margin-bottom:0.35rem;">الحجوزات القادمة</h2>
+      <p style="margin:0 0 1rem;font-size:0.88rem;color:var(--text-secondary);">يمكن إلغاء الحجز واسترداد الحصة قبل أكثر من 15 دقيقة من بدء الموعد.</p>
+      <div id="upcoming-list" class="table-wrap"></div>
+    </section>
+
+    <!-- Tab: History & Credit Ledger -->
+    <section id="tab-history" class="panel-card" hidden>
+      <h2 style="font-size:1.25rem;margin-bottom:1rem;">سجل الحجوزات السابقة</h2>
+      <div id="history-list" class="table-wrap" style="margin-bottom:2rem;"></div>
+
+      <h2 style="font-size:1.25rem;margin-bottom:1rem;">سجل حركات الرصيد</h2>
+      <div id="ledger-list" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <script src="/assets/js/config.js?v=1"></script>
+  <script src="/assets/js/common.js?v=1"></script>
+  <script>
+    window.addEventListener("pageshow", async (e) => {
+        if (e.persisted) {
+          await refreshDashboard();
+          await loadWeek(dateInput.value);
+          await loadAvailability(dateInput.value);
+        }
+      });
+      document.addEventListener("DOMContentLoaded", async () => {
+      const alertBox = document.getElementById("member-alert");
+      const dateInput = document.getElementById("booking-date");
+      const weekGrid = document.getElementById("week-grid");
+      const weekLabel = document.getElementById("week-range-label");
+      const weeklyBanner = document.getElementById("weekly-limit-banner");
+      let busy = false;
+      let currentWeekStart = null;
+      let todayMuscat = null;
+      let maxBookingDate = null;
+
+      function addDaysIso(isoStr, days) {
+        const [y, m, d] = isoStr.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + days));
+        return dt.toISOString().slice(0, 10);
+      }
+
+      async function loadWeek(anchorIso) {
+        try {
+          const w = await AM.apiFetch(`/api/v1/member/availability/week?start=${encodeURIComponent(anchorIso)}`);
+          currentWeekStart = w.week_start;
+          weekLabel.innerHTML = `أسبوع العمل: <span class="bidi-ltr">${AM.escapeHtml(w.week_start)}</span> – <span class="bidi-ltr">${AM.escapeHtml(w.week_end)}</span>`;
+          if (typeof w.weekly_booked === "number") {
+            const limitText = w.weekly_limit_reached
+              ? `${w.weekly_booked} من ${w.weekly_limit} — تم بلوغ الحد`
+              : `${w.weekly_booked} من ${w.weekly_limit}`;
+            document.getElementById("stat-weekly").textContent = limitText;
+            weeklyBanner.hidden = !w.weekly_limit_reached;
+          }
+          weekGrid.innerHTML = w.days.map((d) => {
+            const dayNum = d.date.slice(8, 10) + "/" + d.date.slice(5, 7);
+            const isSel = d.date === dateInput.value;
+            const cls = [
+              "week-day-btn",
+              isSel ? "is-selected" : "",
+              d.has_active_booking ? "is-booked" : "",
+              (!d.is_open || !d.within_horizon) ? "is-closed" : "",
+              d.is_past_day ? "is-past" : "",
+            ].filter(Boolean).join(" ");
+            let metaTxt = `${d.available_sessions} متاحة`;
+            if (d.has_active_booking) metaTxt = "محجوز لك";
+            else if (d.is_past_day) metaTxt = "مضى";
+            else if (!d.within_horizon) metaTxt = "خارج النطاق";
+            else if (!d.is_open) metaTxt = "مغلق";
+            return `
+              <button type="button" class="${cls}" data-date="${AM.escapeHtml(d.date)}" ${d.is_past_day ? "disabled" : ""}>
+                <span class="week-day-name">${AM.escapeHtml(d.weekday_ar)}</span>
+                <span class="week-day-num">${dayNum}</span>
+                <span class="week-day-meta">${metaTxt}</span>
+              </button>
+            `;
+          }).join("");
+
+          weekGrid.querySelectorAll(".week-day-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              dateInput.value = btn.dataset.date;
+              await loadWeek(currentWeekStart);
+              await loadAvailability(dateInput.value);
+            });
+          });
+        } catch (_e) {}
+      }
+
+      document.getElementById("week-prev-btn").addEventListener("click", async () => {
+        if (!currentWeekStart) return;
+        const prev = addDaysIso(currentWeekStart, -7);
+        await loadWeek(prev);
+      });
+      document.getElementById("week-next-btn").addEventListener("click", async () => {
+        if (!currentWeekStart) return;
+        const next = addDaysIso(currentWeekStart, 7);
+        await loadWeek(next);
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", async () => {
+        try { await AM.apiFetch("/api/v1/auth/logout", { method: "POST" }); } catch (_e) {}
+        window.location.href = "/login";
+      });
+
+      // Tabs
+      const MEMBER_TABS = ["book", "upcoming", "history"];
+      function activateMemberTab(t, pushHash = true) {
+        const target = MEMBER_TABS.includes(t) ? t : "book";
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.tab === target);
+        });
+        MEMBER_TABS.forEach((id) => {
+          document.getElementById(`tab-${id}`).hidden = id !== target;
+        });
+        if (pushHash && window.location.hash !== `#${target}`) {
+          try { history.pushState({ tab: target }, "", `#${target}`); } catch (_e) {}
+        }
+      }
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => activateMemberTab(btn.dataset.tab, true));
+      });
+      window.addEventListener("popstate", () => {
+        activateMemberTab((window.location.hash || "#book").replace("#", ""), false);
+      });
+      activateMemberTab((window.location.hash || "#book").replace("#", ""), false);
+
+      async function loadAvailability(dateStr) {
+        const container = document.getElementById("slots-container");
+        const meta = document.getElementById("availability-meta");
+        container.innerHTML = `<div class="empty-state">جارٍ التحقق من المقاعد المتاحة...</div>`;
+        try {
+          const data = await AM.apiFetch(`/api/v1/member/availability?date=${encodeURIComponent(dateStr)}`);
+          weeklyBanner.hidden = !data.weekly_limit_reached;
+          const weekBadgeTxt = data.weekly_limit_reached
+            ? `${data.weekly_booked} من ${data.weekly_limit} (الحد الأسبوعي مكتمل)`
+            : `الأسبوع: ${data.weekly_booked} من ${data.weekly_limit}`;
+          meta.innerHTML = `<span class="badge badge-neutral">${AM.escapeHtml(data.weekday_ar)} — <span class="bidi-ltr">${AM.escapeHtml(data.date)}</span></span>` +
+            ` <span class="badge ${data.weekly_limit_reached ? "badge-warn" : "badge-ok"}">${weekBadgeTxt}</span>` +
+            (!data.is_open && data.close_reason ? ` <span class="badge badge-err">${AM.escapeHtml(data.close_reason)}</span>` : "");
+
+          container.innerHTML = data.sessions.map((s) => {
+            const cls = s.state === "booked_by_me" ? "is-booked" : (s.is_full || s.is_closed || !data.is_open) ? "is-closed" : "";
+            let badgeHtml = `<span class="badge badge-ok">${AM.escapeHtml(s.state_label)}</span>`;
+            if (s.state === "full" || s.state === "session_closed" || s.state === "day_closed") {
+              badgeHtml = `<span class="badge badge-err">${AM.escapeHtml(s.state_label)}</span>`;
+            } else if (s.state === "past" || s.state === "out_of_horizon") {
+              badgeHtml = `<span class="badge badge-neutral">${AM.escapeHtml(s.state_label)}</span>`;
+            }
+            return `
+              <div class="slot-card ${cls}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                  <strong style="font-family:var(--font-display);">${AM.escapeHtml(s.label_ar)}</strong>
+                  ${badgeHtml}
+                </div>
+                <div class="session-pill-time">${AM.escapeHtml(s.start_time)} – ${AM.escapeHtml(s.end_time)}</div>
+                <div style="font-size:0.88rem;color:var(--text-secondary);">
+                  المشغول: <strong style="color:var(--ivory);">${s.occupied} / ${s.capacity}</strong>
+                  &nbsp;|&nbsp;
+                  المتبقي: <strong style="color:var(--gold-bright);">${s.remaining}</strong>
+                </div>
+                <button type="button" class="btn ${s.can_book ? "btn-gold" : "btn-ghost"} btn-sm book-slot-btn"
+                  data-rule="${s.session_rule_id}" ${s.can_book ? "" : "disabled"}>
+                  ${s.state === "booked_by_me" ? "محجوزة لك" : s.can_book ? "تأكيد الحجز (خصم حصة)" : "غير متاحة"}
+                </button>
+              </div>
+            `;
+          }).join("");
+
+          container.querySelectorAll(".book-slot-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (busy) return;
+              busy = true;
+              btn.disabled = true;
+              btn.textContent = "جارٍ الحجز...";
+              AM.showAlert(alertBox, "");
+              try {
+                const res = await AM.apiFetch("/api/v1/member/bookings", {
+                  method: "POST",
+                  body: { session_date: dateInput.value, session_rule_id: Number(btn.dataset.rule) },
+                });
+                btn.textContent = "محجوزة لك";
+                if (res.whatsapp_url) {
+                  // Fallback link ONLY if browser blocks automatic navigation
+                  alertBox.innerHTML = `<div class="alert alert-success" role="status">${AM.escapeHtml(res.message)} <a href="${AM.escapeHtml(res.whatsapp_url)}" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;margin-inline-start:0.5rem;">فتح واتساب يدوياً</a></div>`;
+                  // Immediate direct redirect to coach WhatsApp chat (no intermediate page or extra button)
+                  window.location.assign(res.whatsapp_url);
+                  return;
+                }
+                AM.showAlert(alertBox, res.message, "success");
+                await refreshDashboard();
+                await loadWeek(dateInput.value);
+                await loadAvailability(dateInput.value);
+              } catch (err) {
+                AM.showAlert(alertBox, err.message, "error");
+                btn.disabled = false;
+                btn.textContent = "تأكيد الحجز (خصم حصة)";
+              } finally {
+                busy = false;
+              }
+            });
+          });
+        } catch (err) {
+          container.innerHTML = `<div class="alert alert-error">${AM.escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      async function refreshDashboard() {
+        const data = await AM.apiFetch("/api/v1/member/dashboard");
+        document.getElementById("member-greeting").textContent = `مرحباً، ${data.member.full_name}`;
+        document.getElementById("member-status-badge").innerHTML = AM.statusBadge(data.member.status);
+        document.getElementById("stat-credits").textContent = data.member.credits;
+        document.getElementById("stat-upcoming").textContent = data.upcoming_bookings.length;
+        document.getElementById("stat-horizon").textContent = `${data.booking_horizon_days} يوماً`;
+
+        todayMuscat = data.today_muscat;
+        maxBookingDate = addDaysIso(data.today_muscat, data.booking_horizon_days);
+        dateInput.min = data.today_muscat;
+        dateInput.max = maxBookingDate;
+        if (typeof data.weekly_booked === "number") {
+          const wTxt = data.weekly_booked >= data.weekly_limit
+            ? `${data.weekly_booked} من ${data.weekly_limit} — تم بلوغ الحد`
+            : `${data.weekly_booked} من ${data.weekly_limit}`;
+          document.getElementById("stat-weekly").textContent = wTxt;
+        }
+        if (!dateInput.value) {
+          dateInput.value = data.today_muscat;
+          await loadWeek(data.today_muscat);
+        }
+
+        const upEl = document.getElementById("upcoming-list");
+        if (!data.upcoming_bookings.length) {
+          upEl.innerHTML = `<div class="empty-state">لا توجد لديك حجوزات نشطة قادمة حالياً.</div>`;
+        } else {
+          upEl.innerHTML = `
+            <table class="data-table">
+              <thead><tr><th>التاريخ</th><th>الحصة</th><th>الوقت</th><th>الحالة</th><th>إجراء</th></tr></thead>
+              <tbody>
+                ${data.upcoming_bookings.map((b) => `
+                  <tr>
+                    <td><span class="bidi-ltr">${AM.escapeHtml(b.session_date)}</span></td>
+                    <td>${AM.escapeHtml(b.session_label)}</td>
+                    <td><span class="bidi-ltr">${AM.escapeHtml(b.start_time)} – ${AM.escapeHtml(b.end_time)}</span></td>
+                    <td>${AM.statusBadge(b.status)}</td>
+                    <td>
+                      ${b.can_cancel
+                        ? `<button type="button" class="btn btn-danger btn-sm cancel-booking-btn" data-id="${b.id}">إلغاء واسترداد</button>`
+                        : `<span style="font-size:0.82rem;color:var(--text-muted);">تجاوز مهلة الإلغاء (15 د)</span>`}
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `;
+          upEl.querySelectorAll(".cancel-booking-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (busy) return;
+              busy = true;
+              btn.disabled = true;
+              btn.textContent = "جارٍ الإلغاء...";
+              AM.showAlert(alertBox, "");
+              try {
+                const res = await AM.apiFetch(`/api/v1/member/bookings/${btn.dataset.id}/cancel`, {
+                  method: "POST",
+                  body: { reason: "إلغاء من لوحة العضو" },
+                });
+                AM.showAlert(alertBox, res.message, "success");
+                await refreshDashboard();
+                await loadWeek(dateInput.value);
+                await loadAvailability(dateInput.value);
+              } catch (err) {
+                AM.showAlert(alertBox, err.message, "error");
+                btn.disabled = false;
+                btn.textContent = "إلغاء واسترداد";
+              } finally {
+                busy = false;
+              }
+            });
+          });
+        }
+
+        const histEl = document.getElementById("history-list");
+        histEl.innerHTML = data.booking_history.length ? `
+          <table class="data-table">
+            <thead><tr><th>التاريخ</th><th>الحصة</th><th>الحالة</th><th>الاسترداد</th><th>ملاحظة</th></tr></thead>
+            <tbody>
+              ${data.booking_history.map((b) => `
+                <tr>
+                  <td><span class="bidi-ltr">${AM.escapeHtml(b.session_date)}</span></td>
+                  <td>${AM.escapeHtml(b.session_label)}</td>
+                  <td>${AM.statusBadge(b.status)}</td>
+                  <td>${b.credit_refunded ? "تم استرداد حصة" : "—"}</td>
+                  <td>${AM.escapeHtml(b.cancellation_reason || "—")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        ` : `<div class="empty-state">لا يوجد سجل حجوزات سابقة.</div>`;
+
+        const ledEl = document.getElementById("ledger-list");
+        ledEl.innerHTML = data.credit_transactions.length ? `
+          <table class="data-table">
+            <thead><tr><th>العملية</th><th>التغيير</th><th>الرصيد بعد</th><th>المرجع</th><th>التاريخ</th></tr></thead>
+            <tbody>
+              ${data.credit_transactions.map((t) => `
+                <tr>
+                  <td>${AM.escapeHtml(AM.txTypeLabel(t.tx_type))}<br><small style="color:var(--text-muted)">${AM.escapeHtml(t.note)}</small></td>
+                  <td><strong class="bidi-ltr" style="color:${t.amount > 0 ? "#9de0b8" : "#f4b2b2"}">${t.amount > 0 ? "+" + t.amount : t.amount}</strong></td>
+                  <td><span class="bidi-ltr">${t.balance_after}</span></td>
+                  <td><span class="bidi-ltr" style="font-size:0.8rem;color:var(--text-muted)">${AM.escapeHtml(t.audit_ref)}</span></td>
+                  <td style="font-size:0.84rem;">${AM.escapeHtml(AM.formatMuscatDateTime(t.created_at))}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        ` : `<div class="empty-state">لا توجد حركات رصيد مسجّلة.</div>`;
+      }
+
+      dateInput.addEventListener("change", () => {
+        if (dateInput.value) loadAvailability(dateInput.value);
+      });
+
+      try {
+        await AM.apiFetch("/api/v1/auth/me");
+        await refreshDashboard();
+        await loadAvailability(dateInput.value);
+      } catch (err) {
+        if (err.status === 401 || err.status === 403) {
+          window.location.href = "/login";
+        } else {
+          AM.showAlert(alertBox, err.message, "error");
+        }
+      }
+    });
+  </script>
+</body>
+</html>

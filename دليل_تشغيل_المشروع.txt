@@ -1,0 +1,35 @@
+دليل تشغيل المشروع — إسطبل الموريات للفروسية (AlMuriyat_Complete_Project)
+========================================================================
+
+نوع المشروع: تطبيق ويب متكامل (FastAPI + SQLAlchemy 2.0 + SQLite + واجهة عربية RTL).
+لا يتطلب EXE أو مثبّت Windows أو PyInstaller أو Inno Setup.
+
+1) المتطلبات
+- Python 3.11 أو أحدث
+- تثبيت الحزم:
+  pip install -r requirements.txt
+
+2) إعداد المتغيرات البيئية (اختياري للتطوير المحلي)
+- انسخ الملف .env.example إلى .env واضبط:
+  APP_SECRET_KEY=<مفتاح سري عشوائي قوي>
+  DATABASE_URL=sqlite:///./data/al_muriyat.sqlite3
+  COOKIE_SECURE=false
+  WHATSAPP_ENABLED=false
+
+3) تشغيل الخادم المحلي للمعاينة في المتصفح
+  uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+
+ثم افتح المتصفح على:
+  http://localhost:8000
+
+4) المسارات الرئيسية
+- /         : الصفحة الرئيسية مع المقدمة السينمائية (12 ثانية وقوف + 4 ثوانٍ جري)
+- /about    : صفحة من نحن (محتوى قابل للتعديل من الإدارة)
+- /gallery  : معرض الصور الفعلي مع Lightbox
+- /login    : تسجيل الدخول للأعضاء والإدارة (بدون +968)
+- /member   : لوحة العضو
+- /admin    : لوحة الإدارة الكاملة (OWNER_ADMIN)
+- /api/v1/health : فحص حالة الخادم
+
+5) تشغيل الاختبارات الآلية
+  python3 -m pytest -v
